@@ -30,14 +30,12 @@
   <div class="topbar-inner">
     <a class="brand" href="#top" aria-label="CaPtain home">CaPtain</a>
     <nav class="topnav" aria-label="Sections">
-      <a href="#so101">Real robot</a>
-      <a href="#speed">Speed</a>
       <a href="#overview">Overview</a>
       <a href="#think">Watch it think</a>
       <a href="#gallery">Gallery</a>
       <a href="#results">Results</a>
       <a href="#method">Method</a>
-      <a href="#real">XR1</a>
+      <a href="#real">Real robot</a>
       <a href="#open">Open source</a>
       <a href="/blog/2026/captain/">Blog</a>
       <a href="#bibtex">BibTeX</a>
@@ -89,53 +87,10 @@
     <div class="stats" id="stats">
       <a class="stat reveal d1" href="https://github.com/waltstephen/CaPtain" target="_blank" rel="noopener"><div class="num word">Train!</div><div class="lab">Train your own model on our baseline</div><div class="sub">SFT data · RL infrastructure · start from CaPtain-4B</div></a>
       <a class="stat reveal d2" href="https://github.com/waltstephen/CaPtain-Harness" target="_blank" rel="noopener"><div class="num word">Build!</div><div class="lab">Build your own harness</div><div class="sub">fork CaPtain-Harness · add robots, tools and benchmarks</div></a>
-      <a class="stat reveal d3" href="#so101"><div class="num word">Test!</div><div class="lab">Test it on your own robot</div><div class="sub">simulated twin data alone carries it to a real SO-101 or XR1 arm</div></a>
+      <a class="stat reveal d3" href="#real"><div class="num word">Test!</div><div class="lab">Test it on your own robot</div><div class="sub">simulated twin data alone carries it to a real SO-101 or XR1 arm</div></a>
     </div>
 
     <div class="tldr reveal"><b>TL;DR</b>A <strong>robot-use agent</strong> operates a robot the way a computer-use agent operates a computer: it looks at camera images, writes code against perception and motion primitives, and reads back what happened. <strong>CaPtain</strong> post-trains a small open VLM (Qwen3.5-4B) into such an agent that makes every manipulation decision itself: only low-level primitives, in-harness SFT, and multi-turn RL in which a <strong>physics critic</strong> reads privileged simulator state to credit each request. The resulting <strong>CaPtain-4B</strong> reaches 73.8% on held-out LIBERO and 78.5 on LIBERO-PRO, transfers to new benchmarks, and runs on real SO-101 and XR1 arms without real-world data, 4–15× faster than frontier-model agents.</div>
-  </div>
-</section>
-
-<!-- ======================= REAL ROBOT: SO-101 ======================= -->
-<section class="section" id="so101" style="padding-top:30px">
-  <div class="wrap-wide">
-    <div class="section-head reveal">
-      <div class="eyebrow">Real robot · SO-101</div>
-      <h2 class="section-title">A low-cost real arm, no real-world training data</h2>
-      <p class="section-lead">The simulator is replaced by a hardware backend: the policy-facing API and receipts are unchanged and the critic is gone. The policy gets a short fine-tune on episodes from the arm's simulated twin only.</p>
-    </div>
-
-    <div class="real-so101 reveal">
-      <div class="so101-grid" id="so101Grid"></div>
-      <p class="muted" style="font-size:12.5px;margin:8px 0 22px">Full SO-101 episodes, filmed by a third-person camera; one policy, the instruction is the only input that changes.</p>
-      <div class="real-grid">
-        <div class="card txt">
-          <p>The SO-101 is a five-joint hobby arm with a parallel gripper, a fixed head camera and a wrist camera. It has no force sensor, so its backend estimates contact forces from the servos. With randomized layouts and <b>10 trials per task</b>, CaPtain-4B solves every pick, pick-and-place and ordered-placement trial and 8 of 10 stacking trials, and follows instructions that need common sense, such as putting the only meat among three ingredients into a bowl.</p>
-          <table class="mini">
-            <thead><tr><th>Task</th><th>Goal</th><th>Success</th></tr></thead>
-            <tbody>
-              <tr><td>Pick</td><td>lift the named cube off the table</td><td><b>10/10</b></td></tr>
-              <tr><td>Pick &amp; place</td><td>put the named cube on the named target</td><td><b>10/10</b></td></tr>
-              <tr><td>Stack</td><td>put one cube on top of another</td><td><b>8/10</b></td></tr>
-              <tr><td>Ordered placement</td><td>put cubes into a bowl in a given color order</td><td><b>10/10</b></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <figure class="card figure">
-          <img class="zoomable" src="assets/img/speed.png?v=pub30" alt="Robot time to success of CaPtain-4B versus frontier models in the Codex harness on the SO-101 twin" loading="lazy">
-          <figcaption><b>Fast enough to react.</b> On the same tasks and layouts of the SO-101 twin, CaPtain-4B runs locally on two consumer GPUs and finishes in a median of 24 s, against 101 s for DeepSeek-V4.1-Flash and 151 s / 357 s for GPT-6.1-Sol (low / high effort) in the Codex harness: 4–15× faster. When the target is moved during the first grasp, it re-grasps within 12–15 s on three of four layouts.</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="real-speed reveal" id="speed">
-      <h3 class="sub-title">Speed: CaPtain-4B vs. frontier models in the Codex harness</h3>
-      <p class="section-lead">Same tasks, starting layouts, control rate and speed limits on the simulated SO-101 twin. Left: CaPtain-4B on two RTX 4090s; middle: GPT-6.1-Sol in Codex; right: DeepSeek-V4.1-Flash in Codex. Clips play at 6× with each system's elapsed robot time on top.</p>
-      <h4 class="vg-head">Same start, side by side</h4>
-      <div class="race-grid" id="raceGrid"></div>
-      <h4 class="vg-head">The target is moved during the first grasp</h4>
-      <div class="race-grid" id="disturbGrid"></div>
-    </div>
   </div>
 </section>
 
@@ -183,10 +138,10 @@
       <p class="section-lead">CaPtain-4B acts only by writing Python against a low-level API. Press play: the panel shows the cell the agent wrote at that moment, its short reasoning, and the receipts the harness returned. Click any tick to jump to a request.</p>
     </div>
     <div class="chips think-tabs reveal" id="thinkTabs" role="tablist">
-      <button class="chip on" data-src="libero" role="tab">LIBERO simulation</button>
+      <button class="chip on" data-src="real" role="tab">Real robot</button>
+      <button class="chip" data-src="libero" role="tab">LIBERO simulation</button>
       <button class="chip" data-src="robust" role="tab">LIBERO-PRO / Plus / MAX</button>
       <button class="chip" data-src="transfer" role="tab">Zero-shot transfer</button>
-      <button class="chip" data-src="real" role="tab">Real robot · XR1</button>
     </div>
     <div class="ep-picker reveal" id="epPicker" aria-label="Choose an episode"></div>
     <div class="card reveal" id="playerCard"><div class="noscript-note" style="padding:40px">Turn on JavaScript to play the episodes.</div></div>
@@ -200,7 +155,7 @@
     <div class="section-head reveal">
       <div class="eyebrow">Gallery</div>
       <h2 class="section-title">Successful episodes across benchmarks</h2>
-      <p class="section-lead">Successful episodes of the RL-trained policy on the real SO-101 arm, in the four LIBERO suites (official held-out initial states), under the LIBERO-PRO, LIBERO-Plus and LIBERO-MAX perturbations, on RoboTwin 2.0 and RoboDojo without any training on them, and on the XR1 arm. Clips play when they scroll into view (LIBERO-family replays 6× simulated time; XR1 clips have thinking time cut and run 2×; RoboTwin and RoboDojo clips are the camera frames the agent requested).</p>
+      <p class="section-lead">Successful episodes of the RL-trained policy in the four LIBERO suites (official held-out initial states), under the LIBERO-PRO, LIBERO-Plus and LIBERO-MAX perturbations, on RoboTwin 2.0 and RoboDojo without any training on them, and on a real arm. Clips play when they scroll into view; thinking time is cut and motion is sped up (LIBERO-family replays 6× simulated time, real robot 2×; RoboTwin and RoboDojo clips are the camera frames the agent requested).</p>
     </div>
     <div class="chips reveal" id="galleryChips"></div>
     <div class="gallery" id="galleryGrid"></div>
@@ -325,9 +280,47 @@
 <section class="section" id="real">
   <div class="wrap-wide">
     <div class="section-head reveal">
-      <div class="eyebrow">Real robot · XR1</div>
-      <h2 class="section-title">XR1: indirect object references</h2>
-      <p class="section-lead">The same policy-facing API on an XR1 arm with a head RGB-D camera, a wrist camera, a kinematic twin updated from the measured joints, and safety guards; adapted on simulated twin episodes only.</p>
+      <div class="eyebrow">Real robot</div>
+      <h2 class="section-title">Same API, two real arms, no real-world training data</h2>
+      <p class="section-lead">The simulator is replaced by a hardware backend: the policy-facing API and receipts are unchanged and the critic is gone. Each arm gets a short fine-tune on episodes from its simulated twin only. We deploy on a low-cost <b>SO-101</b> and on an <b>XR1</b> arm.</p>
+    </div>
+
+    <div class="real-so101 reveal">
+      <h3 class="sub-title">SO-101: a low-cost arm without a force sensor</h3>
+      <div class="so101-grid" id="so101Grid"></div>
+      <p class="muted" style="font-size:12.5px;margin:8px 0 22px">Full SO-101 episodes, filmed by a third-person camera; one policy, the instruction is the only input that changes.</p>
+      <div class="real-grid">
+        <div class="card txt">
+          <p>The SO-101 is a five-joint hobby arm with a parallel gripper, a fixed head camera and a wrist camera. It has no force sensor, so its backend estimates contact forces from the servos. With randomized layouts and <b>10 trials per task</b>, CaPtain-4B solves every pick, pick-and-place and ordered-placement trial and 8 of 10 stacking trials, and follows instructions that need common sense, such as putting the only meat among three ingredients into a bowl.</p>
+          <table class="mini">
+            <thead><tr><th>Task</th><th>Goal</th><th>Success</th></tr></thead>
+            <tbody>
+              <tr><td>Pick</td><td>lift the named cube off the table</td><td><b>10/10</b></td></tr>
+              <tr><td>Pick &amp; place</td><td>put the named cube on the named target</td><td><b>10/10</b></td></tr>
+              <tr><td>Stack</td><td>put one cube on top of another</td><td><b>8/10</b></td></tr>
+              <tr><td>Ordered placement</td><td>put cubes into a bowl in a given color order</td><td><b>10/10</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="card figure">
+          <img class="zoomable" src="assets/img/speed.png?v=pub30" alt="Robot time to success of CaPtain-4B versus frontier models in the Codex harness on the SO-101 twin" loading="lazy">
+          <figcaption><b>Fast enough to react.</b> On the same tasks and layouts of the SO-101 twin, CaPtain-4B runs locally on two consumer GPUs and finishes in a median of 24 s, against 101 s for DeepSeek-V4.1-Flash and 151 s / 357 s for GPT-6.1-Sol (low / high effort) in the Codex harness: 4–15× faster. When the target is moved during the first grasp, it re-grasps within 12–15 s on three of four layouts.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="real-speed reveal" id="speed">
+      <h3 class="sub-title">Speed: CaPtain-4B vs. frontier models in the Codex harness</h3>
+      <p class="section-lead">Same tasks, starting layouts, control rate and speed limits on the simulated SO-101 twin. Left: CaPtain-4B on two RTX 4090s; middle: GPT-6.1-Sol in Codex; right: DeepSeek-V4.1-Flash in Codex. Clips play at 6× with each system's elapsed robot time on top.</p>
+      <h4 class="vg-head">Same start, side by side</h4>
+      <div class="race-grid" id="raceGrid"></div>
+      <h4 class="vg-head">The target is moved during the first grasp</h4>
+      <div class="race-grid" id="disturbGrid"></div>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:46px">
+      <h3 class="sub-title">XR1: indirect object references</h3>
+      <p class="section-lead">An XR1 arm with a head RGB-D camera, a wrist camera, a kinematic twin updated from the measured joints, and safety guards.</p>
     </div>
     <div class="xr1-grid reveal" id="xr1Grid"></div>
     <div class="real-grid">
@@ -379,7 +372,7 @@
     </div>
     <div class="oss">
       <a class="card reveal d1" data-link="harness" href="#" target="_blank" rel="noopener"><div class="k">Harness</div><h3>CaPtain-Harness</h3><p>Environment-agnostic harness with 22 low-level capabilities, receipts and a completion gate; backends for LIBERO, RoboTwin 2.0, RoboDojo and CaP-Bench.</p><div class="go">GitHub →</div></a>
-      <a class="card reveal d2" data-link="training" href="#" target="_blank" rel="noopener"><div class="k">Training</div><h3>Training code</h3><p>SFT and asynchronous RL with the physics critic, per-request credit and gradient accumulation.</p><div class="go">GitHub →</div></a>
+      <a class="card reveal d2" data-link="training" href="#" target="_blank" rel="noopener"><div class="k">Training</div><h3>Training code</h3><p>SFT and asynchronous RL with the simulator critic, per-request credit and gradient accumulation.</p><div class="go">GitHub →</div></a>
       <a class="card reveal d3" data-link="model4b" href="#" target="_blank" rel="noopener"><div class="k">Weights</div><h3>CaPtain-4B</h3><p>The RL policy (Qwen3.5-4B) behind the reported benchmark results.</p><div class="go">Hugging Face →</div></a>
       <a class="card reveal d3" data-link="model4bsft" href="#" target="_blank" rel="noopener"><div class="k">Weights</div><h3>CaPtain-4B-SFT</h3><p>The cold-start checkpoint after Stage 1; initializes RL and serves as the KL reference.</p><div class="go">Hugging Face →</div></a>
       <a class="card reveal d4" data-link="sftdata" href="#" target="_blank" rel="noopener"><div class="k">Data</div><h3>SFT data</h3><p>Synthetic agent trajectories collected in CaPtain-Harness, in the exact format the policy sees.</p><div class="go">Hugging Face →</div></a>
@@ -416,9 +409,9 @@
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged view"></div>
 <div class="tip" id="tip" role="tooltip"></div>
 
-<script src="data/episodes.js?v=pub31"></script>
-<script src="data/tables.js?v=pub31"></script>
-<script src="js/main.js?v=pub31"></script>
+<script src="data/episodes.js?v=pub30"></script>
+<script src="data/tables.js?v=pub30"></script>
+<script src="js/main.js?v=pub30"></script>
 <script>setTimeout(function(){document.querySelectorAll(".reveal:not(.in)").forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add("in")})},2500);</script>
 </body>
 </html>
