@@ -287,6 +287,8 @@
 
     <div class="real-so101 reveal">
       <h3 class="sub-title">SO-101: a low-cost arm without a force sensor</h3>
+      <div class="so101-grid" id="so101Grid"></div>
+      <p class="muted" style="font-size:12.5px;margin:8px 0 22px">Full SO-101 episodes, filmed by a third-person camera; one policy, the instruction is the only input that changes.</p>
       <div class="real-grid">
         <div class="card txt">
           <p>The SO-101 is a five-joint hobby arm with a parallel gripper, a fixed head camera and a wrist camera. It has no force sensor, so its backend estimates contact forces from the servos. With randomized layouts and <b>10 trials per task</b>, CaPtain-4B solves every pick, pick-and-place and ordered-placement trial and 8 of 10 stacking trials, and follows instructions that need common sense, such as putting the only meat among three ingredients into a bowl.</p>
@@ -305,14 +307,22 @@
           <figcaption><b>Fast enough to react.</b> On the same tasks and layouts of the SO-101 twin, CaPtain-4B runs locally on two consumer GPUs and finishes in a median of 24 s, against 101 s for DeepSeek-V4.1-Flash and 151 s / 357 s for GPT-6.1-Sol (low / high effort) in the Codex harness: 4–15× faster. When the target is moved during the first grasp, it re-grasps within 12–15 s on three of four layouts.</figcaption>
         </figure>
       </div>
-      <div class="so101-grid" id="so101Grid"></div>
-      <p class="muted" style="font-size:12.5px;margin-top:8px">Full SO-101 episodes, filmed by a third-person camera; one policy, the instruction is the only input that changes.</p>
+    </div>
+
+    <div class="real-speed reveal" id="speed">
+      <h3 class="sub-title">Speed: CaPtain-4B vs. frontier models in the Codex harness</h3>
+      <p class="section-lead">Same tasks, starting layouts, control rate and speed limits on the simulated SO-101 twin. Left: CaPtain-4B on two RTX 4090s; middle: GPT-6.1-Sol in Codex; right: DeepSeek-V4.1-Flash in Codex. Clips play at 6× with each system's elapsed robot time on top.</p>
+      <h4 class="vg-head">Same start, side by side</h4>
+      <div class="race-grid" id="raceGrid"></div>
+      <h4 class="vg-head">The target is moved during the first grasp</h4>
+      <div class="race-grid" id="disturbGrid"></div>
     </div>
 
     <div class="section-head reveal" style="margin-top:46px">
       <h3 class="sub-title">XR1: indirect object references</h3>
       <p class="section-lead">An XR1 arm with a head RGB-D camera, a wrist camera, a kinematic twin updated from the measured joints, and safety guards.</p>
     </div>
+    <div class="xr1-grid reveal" id="xr1Grid"></div>
     <div class="real-grid">
       <figure class="card figure reveal d1">
         <img class="zoomable" src="assets/img/twin_vs_real.jpg" alt="The twin simulation used to adapt the policy to the XR1 arm and the real scene at test time" loading="lazy">

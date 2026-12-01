@@ -455,30 +455,47 @@ const LINKS = {
     c.style.animationDelay = (i % 6) * 50 + "ms";
     grid.appendChild(c); cardIO.observe(c);
   });
-  // SO-101 real-robot episodes (Real robot section)
-  const SO101 = [
-    ["01_pick", "Pick", "Pick the green cube for 10 seconds"],
-    ["02_pick_place_paper_a", "Pick & place", "Place the yellow square into the blue square on the white paper."],
-    ["03_pick_place_paper_b", "Pick & place", "Place the yellow square into the blue square on the white paper."],
-    ["04_pick_place_mat", "Pick & place", "Please place the green block on the brown mat."],
-    ["05_stack_cube", "Stack", "Pick the green cube and stack it on yellow cube"],
-    ["06_stack_cylinder", "Stack", "Pick the green cylinder and stack it on yellow cube"],
-    ["07_ordered_placement", "Ordered placement", "First, place the yellow block on the plate, then place the green block on the plate, and do not stack the two blocks."],
-    ["08_meat_selection", "Commonsense", "Please select the only meat item shown in the picture and place it in the bowl."]
-  ];
-  const soGrid = $("#so101Grid");
-  if (soGrid) SO101.forEach(([f, task, instr]) => {
-    const c = el("div", "gcard");
-    const v = document.createElement("video");
-    v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "none";
-    v.poster = "assets/img/so101/" + f + ".jpg"; v.dataset.src = "assets/video/so101/" + f + ".mp4"; v.setAttribute("aria-label", instr);
-    c.appendChild(v);
-    c.appendChild(el("div", "cap", "<b>SO-101 · " + esc(task) + "</b>“" + esc(instr) + "”"));
-    const open = el("button", "open", "enlarge");
-    open.addEventListener("click", () => { const w = document.createElement("video"); w.src = v.dataset.src; w.controls = true; w.autoplay = true; w.muted = true; w.loop = true; openLightbox(w); });
-    c.appendChild(open);
-    soGrid.appendChild(c); cardIO.observe(c);
-  });
+  // Real robot section: video grids that play while visible (same observer as the gallery)
+  function videoGrid(sel, items) {
+    const box = $(sel);
+    if (!box) return;
+    items.forEach(([src, poster, tag, text]) => {
+      const c = el("div", "gcard");
+      const v = document.createElement("video");
+      v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "none";
+      v.poster = poster; v.dataset.src = src; v.setAttribute("aria-label", text);
+      c.appendChild(v);
+      c.appendChild(el("div", "cap", "<b>" + esc(tag) + "</b>" + esc(text)));
+      const open = el("button", "open", "enlarge");
+      open.addEventListener("click", () => { const w = document.createElement("video"); w.src = src; w.controls = true; w.autoplay = true; w.muted = true; w.loop = true; openLightbox(w); });
+      c.appendChild(open);
+      box.appendChild(c); cardIO.observe(c);
+    });
+  }
+  const so = (f, task, instr) => ["assets/video/so101/" + f + ".mp4", "assets/img/so101/" + f + ".jpg", "SO-101 · " + task, "“" + instr + "”"];
+  videoGrid("#so101Grid", [
+    so("01_pick", "Pick", "Pick the green cube for 10 seconds"),
+    so("02_pick_place_paper_a", "Pick & place", "Place the yellow square into the blue square on the white paper."),
+    so("03_pick_place_paper_b", "Pick & place", "Place the yellow square into the blue square on the white paper."),
+    so("04_pick_place_mat", "Pick & place", "Please place the green block on the brown mat."),
+    so("05_stack_cube", "Stack", "Pick the green cube and stack it on yellow cube"),
+    so("06_stack_cylinder", "Stack", "Pick the green cylinder and stack it on yellow cube"),
+    so("07_ordered_placement", "Ordered placement", "First, place the yellow block on the plate, then place the green block on the plate, and do not stack the two blocks."),
+    so("08_meat_selection", "Commonsense", "Please select the only meat item shown in the picture and place it in the bowl.")
+  ]);
+  const sp = (f, tag, text) => ["assets/video/speed/" + f + ".mp4", "assets/img/speed/" + f + ".jpg", tag, text];
+  videoGrid("#raceGrid", [
+    sp("final_pick_lift_9010_3way", "Pick and lift", "Done in 16.0 s (CaPtain-4B) · 205.7 s (GPT-6.1-Sol low) · 68.7 s (DeepSeek-V4.1-Flash)"),
+    sp("final_pick_place_mat_9006_3way", "Place on the mat", "Done in 16.5 s (CaPtain-4B) · 97.3 s (GPT-6.1-Sol low) · 70.7 s (DeepSeek-V4.1-Flash)"),
+    sp("final_put_in_container_9006_3way", "Drop into the box", "Done in 18.2 s (CaPtain-4B) · 129.1 s (GPT-6.1-Sol low) · 180.4 s (DeepSeek-V4.1-Flash)")
+  ]);
+  videoGrid("#disturbGrid", [
+    sp("disturb_pick_lift_9002_3way", "Moved mid-grasp", "Re-grasped after 15.0 s (CaPtain-4B) · 235.5 s (GPT-6.1-Sol high) · 71.9 s (DeepSeek-V4.1-Flash)"),
+    sp("disturb_pick_lift_9010_3way", "Moved mid-grasp", "Re-grasped after 13.8 s (CaPtain-4B) · 456.2 s (GPT-6.1-Sol high) · 748.6 s (DeepSeek-V4.1-Flash, episode failed)"),
+    sp("disturb_pick_place_mat_9001_3way", "Moved mid-grasp", "Re-grasped after 69.0 s (CaPtain-4B) · 72.7 s (DeepSeek-V4.1-Flash); GPT-6.1-Sol high failed"),
+    sp("disturb_pick_place_mat_9006_3way", "Moved mid-grasp", "Re-grasped after 11.7 s (CaPtain-4B) · 889.5 s (GPT-6.1-Sol high) · 84.5 s (DeepSeek-V4.1-Flash)")
+  ]);
+  videoGrid("#xr1Grid", (EP.real || []).map((e) => [e.video, e.poster, "XR1 · real arm", "“" + e.instruction + "”"]));
   const empty = el("div", "gempty", ""); empty.hidden = true; grid.appendChild(empty);
   let gFilter = "All";
   function renderChips() {
