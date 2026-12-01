@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CaPtain: A Pipeline for Post-Training Code-as-Policy Robot Agents</title>
-<meta name="description" content="CaPtain is an open pipeline that post-trains a small open vision-language model into a code-as-policy robot agent: a low-level harness, SFT on synthetic agent trajectories, and RL with a simulator critic. CaPtain-4B reaches 78.5 on LIBERO-PRO.">
-<meta property="og:title" content="CaPtain: A Pipeline for Post-Training Code-as-Policy Robot Agents">
-<meta property="og:description" content="An open pipeline that turns Qwen3.5-4B into a code-as-policy robot agent. 73.8% held-out LIBERO, 78.5 on LIBERO-PRO, zero-shot transfer to RoboTwin 2.0, RoboDojo and SimplerEnv, and a real robot with simulated adaptation only.">
+<title>CaPtain: Post-Training Open Robot-Use Agents with a Physics Critic</title>
+<meta name="description" content="CaPtain is a fully open post-training framework that turns a small open vision-language model into a robot-use agent: a low-level harness, in-harness SFT, and multi-turn RL with a physics critic. CaPtain-4B reaches 73.8% on held-out LIBERO, 78.5 on LIBERO-PRO, and runs on two real arms without real-world data.">
+<meta property="og:title" content="CaPtain: Post-Training Open Robot-Use Agents with a Physics Critic">
+<meta property="og:description" content="A fully open recipe that turns Qwen3.5-4B into a robot-use agent. 73.8% held-out LIBERO, 78.5 on LIBERO-PRO, 83.3% on SimplerEnv WidowX zero-shot, and real SO-101 and XR1 arms with simulated adaptation only.">
 <meta property="og:image" content="https://waltstephen.github.io/captain/assets/img/teaser.png">
 <meta property="og:url" content="https://waltstephen.github.io/captain/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="stylesheet" href="css/fonts.css?v=pub29">
-<link rel="stylesheet" href="css/style.css?v=pub29">
+<link rel="stylesheet" href="css/fonts.css?v=pub30">
+<link rel="stylesheet" href="css/style.css?v=pub30">
 <script>
   /* apply the saved / preferred theme before first paint */
   (function () {
@@ -54,8 +54,8 @@
   <div class="hero-bg" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="venue reveal d1"><span class="dot"></span>Code-as-policy · open post-training pipeline</div>
-    <h1 class="title reveal d1"><span class="brandword">CaPtain</span>: A Pipeline for <span style="white-space:nowrap">Post-Training</span> <span style="white-space:nowrap">Code-as-Policy</span> Robot Agents</h1>
+    <div class="venue reveal d1"><span class="dot"></span>Robot-use agent · fully open post-training</div>
+    <h1 class="title reveal d1"><span class="brandword">CaPtain</span>: <span style="white-space:nowrap">Post-Training</span> Open <span style="white-space:nowrap">Robot-Use</span> Agents with a Physics Critic</h1>
     <div class="authors reveal d2">
       <span>Yijia Fan</span>
       <span>Xilin He</span>
@@ -64,7 +64,7 @@
       <span>Jiaxu Wang</span>
       <span>Xiangyu Yue<sup>†</sup></span>
     </div>
-    <div class="affil reveal d2">MMLab, The Chinese University of Hong Kong</div>
+    <div class="affil reveal d2">MMLab, The Chinese University of Hong Kong &nbsp;·&nbsp; NovaXBot</div>
     <div class="affil-note reveal d2"><sup>†</sup> Corresponding author: <a href="mailto:xyyue@ie.cuhk.edu.hk">xyyue@ie.cuhk.edu.hk</a></div>
 
     <div class="buttons reveal d3">
@@ -81,16 +81,16 @@
     </div>
 
     <div class="openall reveal d3">
-      <div class="oa-head"><span class="oa-burst">All open!</span><span class="oa-text">The first fully open, all-stage pipeline for a small, pure <span style="white-space:nowrap">code-as-policy</span> model</span></div>
+      <div class="oa-head"><span class="oa-burst">All open!</span><span class="oa-text">The first fully open, all-stage recipe for a small <span style="white-space:nowrap">robot-use</span> agent</span></div>
       <div class="oa-items"><b><a href="https://huggingface.co/datasets/YijiaFan/CaPtain-SFT-Data" target="_blank" rel="noopener">SFT Data</a></b><b><a href="https://huggingface.co/YijiaFan/CaPtain-4B" target="_blank" rel="noopener">Model Weights</a></b><b><a href="https://github.com/waltstephen/CaPtain-Harness" target="_blank" rel="noopener">CaPtain-Harness</a></b><b><a href="https://github.com/waltstephen/CaPtain" target="_blank" rel="noopener">Training Code</a></b><b><a href="https://github.com/waltstephen/CaPtain" target="_blank" rel="noopener">RL Infrastructure</a></b></div>
     </div>
     <div class="stats" id="stats">
       <a class="stat reveal d1" href="https://github.com/waltstephen/CaPtain" target="_blank" rel="noopener"><div class="num word">Train!</div><div class="lab">Train your own model on our baseline</div><div class="sub">SFT data · RL infrastructure · start from CaPtain-4B</div></a>
       <a class="stat reveal d2" href="https://github.com/waltstephen/CaPtain-Harness" target="_blank" rel="noopener"><div class="num word">Build!</div><div class="lab">Build your own harness</div><div class="sub">fork CaPtain-Harness · add robots, tools and benchmarks</div></a>
-      <a class="stat reveal d3" href="#real"><div class="num word">Test!</div><div class="lab">Test it on your own robot</div><div class="sub">a little simulated cross-embodiment SFT data carries it to a real arm</div></a>
+      <a class="stat reveal d3" href="#real"><div class="num word">Test!</div><div class="lab">Test it on your own robot</div><div class="sub">simulated twin data alone carries it to a real SO-101 or XR1 arm</div></a>
     </div>
 
-    <div class="tldr reveal"><b>TL;DR</b>A small open VLM (Qwen3.5-4B) can become a capable code-as-policy robot agent. <strong>CaPtain</strong> gives it only low-level perception and motion primitives, a cold start by SFT on synthetic agent trajectories, and RL in which a <strong>simulator critic</strong> reads privileged physical state to give each request its own credit. The resulting <strong>CaPtain-4B</strong> writes, runs and checks its own robot code, transfers zero-shot to RoboTwin 2.0, RoboDojo and SimplerEnv, and runs on a real arm after adaptation in simulation.</div>
+    <div class="tldr reveal"><b>TL;DR</b>A <strong>robot-use agent</strong> operates a robot the way a computer-use agent operates a computer: it looks at camera images, writes code against perception and motion primitives, and reads back what happened. <strong>CaPtain</strong> post-trains a small open VLM (Qwen3.5-4B) into such an agent that makes every manipulation decision itself: only low-level primitives, in-harness SFT, and multi-turn RL in which a <strong>physics critic</strong> reads privileged simulator state to credit each request. The resulting <strong>CaPtain-4B</strong> reaches 73.8% on held-out LIBERO and 78.5 on LIBERO-PRO, transfers to new benchmarks, and runs on real SO-101 and XR1 arms without real-world data, 4–15× faster than frontier-model agents.</div>
   </div>
 </section>
 
@@ -102,9 +102,9 @@
       <h2 class="section-title">Abstract</h2>
     </div>
     <div class="abstract reveal">
-      <p>Code-as-policy (CaP) agents control robots by writing programs over perception and motion APIs, and generalize beyond other robot policy architectures. Their wide adoption has been difficult for two reasons. First, the strongest CaP agents are built on closed frontier models, which cannot be retrained or deployed locally. Second, prior work has not shown how to post-train small open models, which fail zero-shot, into capable CaP agents.</p>
-      <p>We present <strong>CaPtain</strong>, an open pipeline that post-trains a small open vision-language model into a CaP agent in three steps. First, CaPtain-Harness exposes only low-level perception and motion primitives, with no high-level skills, shared by simulation and real robots. Second, supervised fine-tuning (SFT) on synthetic agent trajectories collected in this harness (generated with GPT-6 Astra) provides a cold start. Third, reinforcement learning (RL) tackles the hardest part, credit assignment over long embodied episodes whose success is observed only at the end. A small critic reads the simulator's physical state, such as object poses, grasp state and sub-goal progress, and turns the change in its predicted success across each request into that request's credit, while the policy does not see this state.</p>
-      <p>Applied to Qwen3.5-4B, which scores 0% zero-shot, the pipeline raises held-out LIBERO success to 55.4% after SFT and 73.8% after RL, and the gain persists on three perturbation suites (+17.6 to +21.2 points). On LIBERO-PRO, the resulting <strong>CaPtain-4B</strong> reaches 78.5, the best result we know of among systems without a frontier model or a LIBERO-trained VLA at test time. The agent also transfers zero-shot to the new scenes and tasks of RoboTwin 2.0 and to the new embodiments of RoboDojo and SimplerEnv (83.3% on WidowX); the pipeline extends to a real robot without any real-world training data, completing tasks with new objects and layouts. We release CaPtain-Harness, the SFT data, the training code and the CaPtain-4B weights.</p>
+      <p>Robot-use agents operate a robot the way computer-use agents operate a computer: they observe camera images, write code against perception and motion primitives, and read back the results. Current capable agents are not trained: they prompt closed frontier models in every episode or delegate manipulation to vision-language-action (VLA) skills, while small open vision-language models (VLMs) fail outright.</p>
+      <p>We present <strong>CaPtain</strong>, a post-training framework that turns a small open VLM into a robot-use agent that makes every manipulation decision itself. CaPtain-Harness exposes only low-level perception, measurement, and guarded-motion primitives, returns a text receipt after every call, and is shared across five simulated benchmarks and a real robot. In-harness supervised fine-tuning (SFT) teaches the interface, and multi-turn reinforcement learning (RL) refines the agent from its own interactions. To credit tens of requests from a single outcome, RL uses a physics critic that reads privileged simulator state, such as object poses and grasp states, and credits each request by its change in predicted success; the critic is removed at test time.</p>
+      <p>From Qwen3.5-4B (0% zero-shot), <strong>CaPtain-4B</strong> reaches 73.8% on held-out LIBERO (55.4% after SFT) and 78.5% on LIBERO-PRO, the best open-weight agent without a VLA skill, above several frontier-model agents. Its RL gains hold on three perturbation suites (+17.6 to +21.2 points), and removing critic credit costs 7.1 points. Without training on the target benchmarks, it reaches 83.3% on SimplerEnv WidowX and beats Gemini-3-Pro on CaP-Bench; adapted only in simulated twins, it runs on two real arms without real-world data.</p>
     </div>
 
     <div class="fig-tabs chips reveal" id="figTabs" role="tablist" style="margin-top:34px">
@@ -114,15 +114,15 @@
     </div>
     <div class="card reveal" id="figStack">
       <figure class="figure" data-fig="0">
-        <img class="zoomable" src="assets/img/teaser.png?v=pub29" alt="CaPtain-4B at a glance: one successful episode, SFT to RL across LIBERO, LIBERO-PRO comparison, real robot, cost and zero-shot transfer" width="3200" height="1792">
-        <figcaption><b>CaPtain-4B at a glance.</b> A small, open code-as-policy agent: one successful LIBERO episode (look, reach, grasp, lift, place, finish), SFT → RL across the LIBERO family, its place among published LIBERO-PRO systems, the real robot, cost, and zero-shot transfer.</figcaption>
+        <img class="zoomable" src="assets/img/teaser.png?v=pub30" alt="CaPtain-4B at a glance: one successful episode, VLA vs. WAM vs. robot-use agent, results on the LIBERO family, real robot, RoboDojo and RoboTwin 2.0" width="3200" height="1792">
+        <figcaption><b>CaPtain-4B at a glance.</b> A robot-use agent: a 4B open model, trained with CaPtain, that controls a robot by writing code against low-level primitives. RL with our physics critic improves it over SFT across LIBERO and three perturbation suites; it reaches 78.5 on LIBERO-PRO and transfers to new benchmarks without training on them.</figcaption>
       </figure>
       <figure class="figure" data-fig="1" hidden>
-        <img class="zoomable" src="assets/img/method_overview.png?v=pub29" alt="Overview of CaPtain: inference in CaPtain-Harness (top) and training and test (bottom)" width="3200" height="1664" loading="lazy">
-        <figcaption><b>Overview of CaPtain.</b> <i>Top:</i> one episode in CaPtain-Harness. At each request the policy writes a Python cell against a low-level API and receives text receipts and new images, for up to 60 requests. <i>Bottom:</i> SFT on synthetic agent trajectories, then RL in which a simulator critic turns privileged physical state into per-request credit; the critic is removed at test time.</figcaption>
+        <img class="zoomable" src="assets/img/method_overview.png?v=pub30" alt="Overview of CaPtain: inference in CaPtain-Harness (top) and training and test (bottom)" width="3200" height="1664" loading="lazy">
+        <figcaption><b>Overview of CaPtain.</b> <i>Top:</i> one episode in CaPtain-Harness. At each request the policy writes a Python cell against a low-level API and receives text receipts and new images, for up to 60 requests. <i>Bottom:</i> in-harness SFT, then RL in which a physics critic turns privileged simulator state into per-request credit; the critic is removed at test time.</figcaption>
       </figure>
       <figure class="figure" data-fig="2" hidden>
-        <img class="zoomable" src="assets/img/harness_design.png" alt="Design of CaPtain-Harness" width="3200" height="1440" loading="lazy">
+        <img class="zoomable" src="assets/img/harness_design.png?v=pub30" alt="Design of CaPtain-Harness" width="3200" height="1440" loading="lazy">
         <figcaption><b>Design of CaPtain-Harness.</b> The policy writes Python into a persistent session (1) that exposes only low-level primitives (2); motions are executed with IK and guarded contact (3), every call returns a receipt (4), a completion gate checks the agent's own measurements (5), and only the backend below the API changes across environments (6). Receipt values are illustrative.</figcaption>
       </figure>
     </div>
@@ -194,7 +194,7 @@
 
     <div class="two-figs">
       <figure class="card figure reveal d1">
-        <img class="zoomable" src="assets/img/sft_vs_rl.png" alt="SFT vs RL host and strict success on held-out LIBERO and four perturbation suites" loading="lazy">
+        <img class="zoomable" src="assets/img/sft_vs_rl.png?v=pub30" alt="SFT vs RL host and strict success on held-out LIBERO and four perturbation suites" loading="lazy">
         <figcaption><b>RL gains survive perturbation.</b> SFT vs. RL host and strict success on held-out LIBERO and on four perturbation suites.</figcaption>
       </figure>
       <figure class="card figure reveal d2">
@@ -210,7 +210,7 @@
   <div class="wrap-wide">
     <div class="section-head reveal">
       <div class="eyebrow">Method</div>
-      <h2 class="section-title">Three steps from a 4B VLM to a robot agent</h2>
+      <h2 class="section-title">Three steps from a 4B VLM to a robot-use agent</h2>
       <p class="section-lead">Each step answers one question: which actions the agent may call, how a model that fails zero-shot gets a working start, and how credit reaches the right request in a long episode whose success is observed only at the end.</p>
     </div>
     <div class="steps">
@@ -240,7 +240,7 @@
       <div class="card step reveal d3">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15h3v-3h4V7h5"/></svg></div>
         <div class="no">STEP 3</div>
-        <h3>RL with a simulator critic</h3>
+        <h3>RL with a physics critic</h3>
         <p>A small critic reads 36 privileged features of the simulator state (end-effector and jaw, goal bookkeeping, distances, lift, articulated joints, held flags) and predicts success. The change in its prediction across a request is that request's credit.</p>
         <ul>
           <li>Ensemble of five small MLPs, co-trained online with the policy.</li>
@@ -257,7 +257,7 @@
           <button class="replay" id="criticReplay">Replay</button>
         </div>
         <div id="criticPlot" aria-label="Predicted success over requests for a real successful episode"></div>
-        <div class="board-notes">Real trace: predicted chance of success per request in one successful LIBERO episode, from the simulator critic of our offline study. Requests that only perceive or verify leave the physical state unchanged and receive almost no credit; the grasp does not.</div>
+        <div class="board-notes">Real trace: predicted chance of success per request in one successful LIBERO episode, from the physics critic of our offline study. Requests that only perceive or verify leave the physical state unchanged and receive almost no credit; the grasp does not.</div>
       </div>
       <div class="critic-text">
         <h3>Per-request credit</h3>
@@ -281,8 +281,37 @@
   <div class="wrap-wide">
     <div class="section-head reveal">
       <div class="eyebrow">Real robot</div>
-      <h2 class="section-title">Same API, real arm, no real-world training data</h2>
-      <p class="section-lead">The simulator is replaced by a hardware backend for an XR1 arm with a head RGB-D camera, a wrist camera, a kinematic twin updated from the measured joints, and safety guards. The policy-facing API and receipts are unchanged.</p>
+      <h2 class="section-title">Same API, two real arms, no real-world training data</h2>
+      <p class="section-lead">The simulator is replaced by a hardware backend: the policy-facing API and receipts are unchanged and the critic is gone. Each arm gets a short fine-tune on episodes from its simulated twin only. We deploy on a low-cost <b>SO-101</b> and on an <b>XR1</b> arm.</p>
+    </div>
+
+    <div class="real-so101 reveal">
+      <h3 class="sub-title">SO-101: a low-cost arm without a force sensor</h3>
+      <div class="real-grid">
+        <div class="card txt">
+          <p>The SO-101 is a five-joint hobby arm with a parallel gripper, a fixed head camera and a wrist camera. It has no force sensor, so its backend estimates contact forces from the servos. With randomized layouts and <b>10 trials per task</b>, CaPtain-4B solves every pick, pick-and-place and ordered-placement trial and 8 of 10 stacking trials, and follows instructions that need common sense, such as putting the only meat among three ingredients into a bowl.</p>
+          <table class="mini">
+            <thead><tr><th>Task</th><th>Goal</th><th>Success</th></tr></thead>
+            <tbody>
+              <tr><td>Pick</td><td>lift the named cube off the table</td><td><b>10/10</b></td></tr>
+              <tr><td>Pick &amp; place</td><td>put the named cube on the named target</td><td><b>10/10</b></td></tr>
+              <tr><td>Stack</td><td>put one cube on top of another</td><td><b>8/10</b></td></tr>
+              <tr><td>Ordered placement</td><td>put cubes into a bowl in a given color order</td><td><b>10/10</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="card figure">
+          <img class="zoomable" src="assets/img/speed.png?v=pub30" alt="Robot time to success of CaPtain-4B versus frontier models in the Codex harness on the SO-101 twin" loading="lazy">
+          <figcaption><b>Fast enough to react.</b> On the same tasks and layouts of the SO-101 twin, CaPtain-4B runs locally on two consumer GPUs and finishes in a median of 24 s, against 101 s for DeepSeek-V4.1-Flash and 151 s / 357 s for GPT-6.1-Sol (low / high effort) in the Codex harness: 4–15× faster. When the target is moved during the first grasp, it re-grasps within 12–15 s on three of four layouts.</figcaption>
+        </figure>
+      </div>
+      <div class="so101-grid" id="so101Grid"></div>
+      <p class="muted" style="font-size:12.5px;margin-top:8px">Full SO-101 episodes, filmed by a third-person camera; one policy, the instruction is the only input that changes.</p>
+    </div>
+
+    <div class="section-head reveal" style="margin-top:46px">
+      <h3 class="sub-title">XR1: indirect object references</h3>
+      <p class="section-lead">An XR1 arm with a head RGB-D camera, a wrist camera, a kinematic twin updated from the measured joints, and safety guards.</p>
     </div>
     <div class="real-grid">
       <figure class="card figure reveal d1">
@@ -351,7 +380,7 @@
     <div class="bib reveal">
       <button class="copy" id="copyBib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span></button>
 <pre id="bibText">@article{fan2026captain,
-  title   = {CaPtain: A Pipeline for Post-Training Code-as-Policy Robot Agents},
+  title   = {CaPtain: Post-Training Open Robot-Use Agents with a Physics Critic},
   author  = {Fan, Yijia and He, Xilin and Jiang, Yilei and Wu, Dongming and Wang, Jiaxu and Yue, Xiangyu},
   journal = {arXiv preprint arXiv:2610.40799},
   year    = {2026}
@@ -363,16 +392,16 @@
 </main>
 
 <footer>
-  <div>MMLab, The Chinese University of Hong Kong · 2026</div>
+  <div>MMLab, The Chinese University of Hong Kong · NovaXBot · 2026</div>
   <div style="margin-top:4px">Page layout inspired by academic project pages; no tracking, no cookies.</div>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged view"></div>
 <div class="tip" id="tip" role="tooltip"></div>
 
-<script src="data/episodes.js?v=pub29"></script>
-<script src="data/tables.js?v=pub29"></script>
-<script src="js/main.js?v=pub29"></script>
+<script src="data/episodes.js?v=pub30"></script>
+<script src="data/tables.js?v=pub30"></script>
+<script src="js/main.js?v=pub30"></script>
 <script>setTimeout(function(){document.querySelectorAll(".reveal:not(.in)").forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add("in")})},2500);</script>
 </body>
 </html>

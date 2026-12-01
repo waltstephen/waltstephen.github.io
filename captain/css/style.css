@@ -464,6 +464,19 @@ figure { margin: 0; }
 .gempty { grid-column: 1 / -1; text-align: center; color: var(--ink-soft); padding: 40px 10px; border: 3px dashed var(--line); border-radius: 6px; font-weight: 700; background: var(--bg-2); }
 @media (max-width: 560px) { .gcard.wide { grid-column: span 1; aspect-ratio: 16 / 10; } }
 
+/* ---------- real robot: SO-101 ---------- */
+.sub-title { font-family: var(--display); font-weight: 400; letter-spacing: .04em; font-size: 28px; margin: 0 0 14px; text-align: center; }
+.real-so101 { margin-top: 26px; }
+.real-so101 .figure img { width: 100%; height: auto; }
+table.mini { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+table.mini th, table.mini td { text-align: left; padding: 6px 8px; border-top: 2px dotted var(--rule); }
+table.mini th { font-family: var(--display); font-weight: 400; letter-spacing: .05em; border-top: 0; }
+table.mini td:last-child, table.mini th:last-child { text-align: right; color: var(--verm); white-space: nowrap; }
+.so101-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+.so101-grid .gcard { aspect-ratio: 16 / 9; }
+@media (max-width: 900px) { .so101-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .so101-grid { grid-template-columns: 1fr; } }
+
 /* ---------- results ---------- */
 .gainbars { padding: 22px 24px 16px; }
 .gb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }

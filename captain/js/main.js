@@ -455,6 +455,30 @@ const LINKS = {
     c.style.animationDelay = (i % 6) * 50 + "ms";
     grid.appendChild(c); cardIO.observe(c);
   });
+  // SO-101 real-robot episodes (Real robot section)
+  const SO101 = [
+    ["01_pick", "Pick", "Pick the green cube for 10 seconds"],
+    ["02_pick_place_paper_a", "Pick & place", "Place the yellow square into the blue square on the white paper."],
+    ["03_pick_place_paper_b", "Pick & place", "Place the yellow square into the blue square on the white paper."],
+    ["04_pick_place_mat", "Pick & place", "Please place the green block on the brown mat."],
+    ["05_stack_cube", "Stack", "Pick the green cube and stack it on yellow cube"],
+    ["06_stack_cylinder", "Stack", "Pick the green cylinder and stack it on yellow cube"],
+    ["07_ordered_placement", "Ordered placement", "First, place the yellow block on the plate, then place the green block on the plate, and do not stack the two blocks."],
+    ["08_meat_selection", "Commonsense", "Please select the only meat item shown in the picture and place it in the bowl."]
+  ];
+  const soGrid = $("#so101Grid");
+  if (soGrid) SO101.forEach(([f, task, instr]) => {
+    const c = el("div", "gcard");
+    const v = document.createElement("video");
+    v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "none";
+    v.poster = "assets/img/so101/" + f + ".jpg"; v.dataset.src = "assets/video/so101/" + f + ".mp4"; v.setAttribute("aria-label", instr);
+    c.appendChild(v);
+    c.appendChild(el("div", "cap", "<b>SO-101 · " + esc(task) + "</b>“" + esc(instr) + "”"));
+    const open = el("button", "open", "enlarge");
+    open.addEventListener("click", () => { const w = document.createElement("video"); w.src = v.dataset.src; w.controls = true; w.autoplay = true; w.muted = true; w.loop = true; openLightbox(w); });
+    c.appendChild(open);
+    soGrid.appendChild(c); cardIO.observe(c);
+  });
   const empty = el("div", "gempty", ""); empty.hidden = true; grid.appendChild(empty);
   let gFilter = "All";
   function renderChips() {
