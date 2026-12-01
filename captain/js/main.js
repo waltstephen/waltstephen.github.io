@@ -393,7 +393,7 @@ const LINKS = {
     if (autoplay) player.media.play();
   }
   $$("#thinkTabs .chip").forEach((c) => c.addEventListener("click", () => loadSource(c.dataset.src, 0, true)));
-  if (SOURCES.real.list.length) loadSource("real", 0, false);
+  if (SOURCES.libero.list.length) loadSource("libero", 0, false);
   // autoplay once the player first scrolls into view
   new IntersectionObserver((ents, obs) => {
     ents.forEach((en) => {
@@ -405,21 +405,34 @@ const LINKS = {
   /* =====================================================================
      Gallery
      ===================================================================== */
-  const BENCHES = ["LIBERO", "LIBERO-PRO", "LIBERO-Plus", "LIBERO-MAX", "RoboTwin", "RoboDojo", "Real robot"];
+  const BENCHES = ["Real robot", "LIBERO", "LIBERO-PRO", "LIBERO-Plus", "LIBERO-MAX", "RoboTwin", "RoboDojo"];
+  // SO-101 real-robot episodes: [file, task, instruction]
+  const SO101_EPS = [
+    ["01_pick", "Pick", "Pick the green cube for 10 seconds"],
+    ["02_pick_place_paper_a", "Pick & place", "Place the yellow square into the blue square on the white paper."],
+    ["03_pick_place_paper_b", "Pick & place", "Place the yellow square into the blue square on the white paper."],
+    ["04_pick_place_mat", "Pick & place", "Please place the green block on the brown mat."],
+    ["05_stack_cube", "Stack", "Pick the green cube and stack it on yellow cube"],
+    ["06_stack_cylinder", "Stack", "Pick the green cylinder and stack it on yellow cube"],
+    ["07_ordered_placement", "Ordered placement", "First, place the yellow block on the plate, then place the green block on the plate, and do not stack the two blocks."],
+    ["08_meat_selection", "Commonsense", "Please select the only meat item shown in the picture and place it in the bowl."]
+  ];
   const galleryItems = [];
+  SO101_EPS.forEach(([f, task, instr]) => galleryItems.push({ bench: "Real robot", label: "SO-101 · " + task, text: instr, video: "assets/video/so101/" + f + ".mp4", poster: "assets/img/so101/" + f + ".jpg", think: null }));
   EP.libero.forEach((e) => galleryItems.push({ bench: "LIBERO", label: e.suite, text: e.instruction, video: e.video, poster: e.poster, think: e.requests ? ["libero", SOURCES.libero.list.indexOf(e)] : null }));
   (EP.robust || []).forEach((e, i) => galleryItems.push({ bench: e.bench, label: e.bench + " · " + e.pert, text: e.instruction, video: e.video, poster: e.poster, think: ["robust", i] }));
   EP.transfer.forEach((e, i) => galleryItems.push({ bench: e.bench, label: e.bench + " · zero-shot", text: e.instruction, frames: e.frames, poster: e.poster, wide: e.bench === "RoboDojo", think: ["transfer", i] }));
   (EP.extra || []).forEach((e) => galleryItems.push({ bench: e.bench, label: e.bench + " · zero-shot", text: e.instruction, video: e.video, poster: e.poster, think: null }));
-  EP.real.forEach((e, i) => galleryItems.push({ bench: "Real robot", label: "Real robot · XR1 arm", text: e.instruction, video: e.video, poster: e.poster, wide: true, think: ["real", i] }));
+  const xr1Items = EP.real.map((e, i) => ({ bench: "Real robot", label: "Real robot · XR1 arm", text: e.instruction, video: e.video, poster: e.poster, wide: true, think: ["real", i] }));
   // interleave so that the grid starts diverse
   const order = []; const pools = {};
   galleryItems.forEach((g) => { const k = g.bench === "LIBERO" ? g.label : g.bench; (pools[k] = pools[k] || []).push(g); });
   const keys = ["Real robot", "LIBERO-Spatial", "LIBERO-MAX", "LIBERO-Object", "RoboTwin", "LIBERO-PRO", "LIBERO-Goal", "LIBERO-Plus", "LIBERO-Long", "RoboDojo", "CaP-Bench"];
   Object.keys(pools).forEach((k) => { if (keys.indexOf(k) < 0) keys.push(k); });
-  // both real-robot clips side by side in the first row
-  (pools["Real robot"] || []).splice(0).forEach((g) => order.push(g));
+  // four SO-101 clips fill the first row; the XR1 clips close the grid
+  (pools["Real robot"] || []).splice(0, 4).forEach((g) => order.push(g));
   let more = true; while (more) { more = false; keys.forEach((k) => { if (pools[k] && pools[k].length) { order.push(pools[k].shift()); more = true; } }); }
+  xr1Items.forEach((g) => order.push(g));
 
   const grid = $("#galleryGrid"), chipsBox = $("#galleryChips");
   const cardIO = new IntersectionObserver((ents) => {
@@ -472,17 +485,7 @@ const LINKS = {
       box.appendChild(c); cardIO.observe(c);
     });
   }
-  const so = (f, task, instr) => ["assets/video/so101/" + f + ".mp4", "assets/img/so101/" + f + ".jpg", "SO-101 · " + task, "“" + instr + "”"];
-  videoGrid("#so101Grid", [
-    so("01_pick", "Pick", "Pick the green cube for 10 seconds"),
-    so("02_pick_place_paper_a", "Pick & place", "Place the yellow square into the blue square on the white paper."),
-    so("03_pick_place_paper_b", "Pick & place", "Place the yellow square into the blue square on the white paper."),
-    so("04_pick_place_mat", "Pick & place", "Please place the green block on the brown mat."),
-    so("05_stack_cube", "Stack", "Pick the green cube and stack it on yellow cube"),
-    so("06_stack_cylinder", "Stack", "Pick the green cylinder and stack it on yellow cube"),
-    so("07_ordered_placement", "Ordered placement", "First, place the yellow block on the plate, then place the green block on the plate, and do not stack the two blocks."),
-    so("08_meat_selection", "Commonsense", "Please select the only meat item shown in the picture and place it in the bowl.")
-  ]);
+  videoGrid("#so101Grid", SO101_EPS.map(([f, task, instr]) => ["assets/video/so101/" + f + ".mp4", "assets/img/so101/" + f + ".jpg", "SO-101 · " + task, "“" + instr + "”"]));
   const sp = (f, tag, text) => ["assets/video/speed/" + f + ".mp4", "assets/img/speed/" + f + ".jpg", tag, text];
   videoGrid("#raceGrid", [
     sp("final_pick_lift_9010_3way", "Pick and lift", "Done in 16.0 s (CaPtain-4B) · 205.7 s (GPT-6.1-Sol low) · 68.7 s (DeepSeek-V4.1-Flash)"),
