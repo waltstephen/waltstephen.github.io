@@ -476,6 +476,14 @@ table.mini td:last-child, table.mini th:last-child { text-align: right; color: v
 .so101-grid .gcard { aspect-ratio: 16 / 9; }
 @media (max-width: 900px) { .so101-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .so101-grid { grid-template-columns: 1fr; } }
+.real-speed { margin-top: 46px; }
+.vg-head { font-family: var(--display); font-weight: 400; letter-spacing: .05em; font-size: 20px; margin: 22px 0 10px; }
+.race-grid, .xr1-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.xr1-grid { margin: 6px 0 22px; }
+.race-grid .gcard, .xr1-grid .gcard { aspect-ratio: auto; }
+.race-grid .gcard video, .xr1-grid .gcard video { height: auto; display: block; }
+.race-grid .gcard .cap { position: static; background: var(--bg-2); color: var(--ink); padding: 8px 10px; }
+@media (max-width: 900px) { .race-grid, .xr1-grid { grid-template-columns: 1fr; } }
 
 /* ---------- results ---------- */
 .gainbars { padding: 22px 24px 16px; }
