@@ -37,9 +37,5 @@ Contact: fanyj28@mail2.sysu.edu.cn
   Built [CaPtain](https://waltstephen.github.io/captain/) and CaPtain-Harness for post-training and real-robot deployment of VLM-based code-as-policy robot agents.
 - **[SenseTime Research](https://www.sensetime.com/) – SenseNova Team** (Shanghai, China) — *Research Intern*, June 2026 – Sept. 2026<br>
   Proposed [UMM-Reflection](https://waltstephen.github.io/UMM-Reflection/), an interleaved RL framework for native reflection and self-correction in multimodal models.
-- **Nanyang Technological University – S-Lab** (Singapore) — *Research Assistant* (Supervisor: Prof. Ziwei Liu), Mar. 2026 – July 2026<br>
-  Researched post-training and interleaved RL methods for multi-round self-correction in multimodal models.
 - **[Microsoft Research Asia – Visual Computing Group](https://www.microsoft.com/en-us/research/group/visual-computing/)** (Shanghai, China) — *Research Intern* (Mentor: Yifan Yang), July 2025 – July 2026<br>
   Led [Resource2Skill](https://aka.ms/Resource2Skill), co-developed [Argus](https://argusbot.cn/), and studied MLLM–DiT fusion for video generation.
-- **[Sun Yat-sen University – Human Cyber-Physical Intelligence Lab](https://www.sysu-hcp.net/)** (Guangzhou, China) — *Undergraduate Research Intern* (Supervisors: [Prof. Keze Wang](https://kezewang.com/) & Prof. Liang Lin), July 2024 – July 2026<br>
-  Worked on multi-agent collaboration, RL post-training for diffusion LLMs, and 3D–text alignment.
